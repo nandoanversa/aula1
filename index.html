@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Português Brasileiro — Aula 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amarelo: #F5A623;
+            --verde: #009739;
+            --azul: #002776;
+            --marrom: #3E2723;
+            --laranja: #FF6D00;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAFA;
+            color: #333;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, h4, .poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0; height: 6px; background: var(--amarelo);
+            z-index: 1000; transition: width 0.3s ease; width: 0%;
+        }
+        
+        header {
+            background: var(--azul);
+            color: white;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 6px;
+        }
+        
+        .section-container {
+            min-height: 100vh;
+            padding: 100px 20px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .wave-bg {
+            background: linear-gradient(135deg, #fffcf5 0%, #fff 100%);
+            position: relative;
+        }
+        .wave-bg::before, .wave-bg::after {
+            content: ""; position: absolute; top: 0; bottom: 0; width: 15px;
+            background-image: repeating-linear-gradient(45deg, var(--marrom) 0, var(--marrom) 10px, transparent 10px, transparent 20px);
+            opacity: 0.1; pointer-events: none;
+        }
+        .wave-bg::before { left: 0; }
+        .wave-bg::after { right: 0; }
+
+        .fade-in {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1; transform: translateY(0);
+        }
+
+        .card {
+            background: white; border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            padding: 24px; border-left: 5px solid var(--amarelo);
+            margin-bottom: 20px;
+        }
+
+        .comparacion {
+            background: linear-gradient(to right, #e8f5e9, #e3f2fd);
+            border-left: 5px solid var(--verde);
+            border-radius: 12px; padding: 15px; margin: 15px 0;
+        }
+
+        .input-box {
+            border: 2px solid #ddd; border-radius: 8px;
+            padding: 8px 12px; font-size: 1rem;
+            transition: all 0.3s; background: #fff;
+        }
+        .input-box:focus { border-color: var(--verde); outline: none; }
+        .correct { border-color: var(--verde) !important; background-color: #e8f5e9 !important; }
+        .incorrect { border-color: red !important; background-color: #ffebee !important; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; border-radius: 8px; overflow: hidden; }
+        th { background: var(--marrom); color: white; padding: 12px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #eee; border-right: 1px solid #eee; }
+        tr:nth-child(even) { background-color: #fafafa; }
+
+        .btn {
+            background: var(--verde); color: white; padding: 12px 24px;
+            border-radius: 8px; font-weight: bold; cursor: pointer;
+            transition: transform 0.2s, background 0.2s; border: none;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn:hover { transform: translateY(-2px); background: #007a2e; }
+        
+        .scroll-down {
+            text-align: center; margin-top: 40px;
+            animation: bounce 2s infinite; font-size: 1.5rem; cursor: pointer; color: var(--marrom);
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+        .fab {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--marrom); color: white;
+            padding: 15px 25px; border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-weight: bold; cursor: pointer; z-index: 100; transition: transform 0.2s;
+        }
+        .fab:hover { transform: scale(1.05); }
+
+        /* Print Styles */
+        .print-only { display: none; }
+        @media print {
+            body { background: white !important; color: black; font-size: 12pt; overflow: visible !important; }
+            .no-print, header, .progress-bar, .scroll-down, .fab, button, nav { display: none !important; }
+            .section-container { min-height: auto; padding: 20px 0; border-bottom: 1px solid #ccc; page-break-inside: avoid; margin-bottom: 20px; }
+            .card { box-shadow: none; border: 1px solid #ccc; padding: 15px; }
+            input, textarea, select { border: none !important; border-bottom: 1px solid black !important; background: transparent !important; color: black !important; appearance: none; -webkit-appearance: none; padding: 0; }
+            .print-only { display: block; text-align: center; margin-bottom: 30px; border-bottom: 2px solid black; padding-bottom: 20px; }
+            .wave-bg::before, .wave-bg::after { display: none; }
+        }
+
+        /* Nav Menu */
+        #mobile-menu {
+            position: fixed; top: 0; right: -300px; width: 300px; height: 100vh;
+            background: white; box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            transition: right 0.3s ease; z-index: 1001; padding: 80px 20px 20px;
+            overflow-y: auto;
+        }
+        #mobile-menu.open { right: 0; }
+        .menu-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            z-index: 1000; display: none;
+        }
+        .menu-overlay.open { display: block; }
+        .menu-link { display: block; padding: 10px; border-bottom: 1px solid #eee; color: #333; text-decoration: none; }
+        .menu-link:hover { color: var(--verde); font-weight: bold; }
+    </style>
+</head>
+<body class="wave-bg" onscroll="updateProgress()">
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header class="no-print">
+        <div class="flex items-center gap-3">
+            <span class="text-2xl">🇧🇷</span>
+            <h1 class="font-poppins font-bold text-lg hidden sm:block">Português Brasileiro — Aula 1</h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="bg-white text-[#002776] px-3 py-1 rounded-full text-sm font-bold poppins">Clase 1 de 7</span>
+            <span class="text-2xl">🇦🇷</span>
+            <button onclick="toggleMenu()" class="text-white text-2xl ml-2">☰</button>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+    <nav id="mobile-menu" class="no-print">
+        <button onclick="toggleMenu()" class="absolute top-4 right-4 text-2xl text-gray-500">✕</button>
+        <h3 class="poppins font-bold text-lg mb-4 text-[#002776]">Navegación</h3>
+        <div id="nav-links"></div>
+    </nav>
+
+    <!-- Cabeçalho Print -->
+    <div class="print-only">
+        <h1 class="poppins" style="font-size: 24pt;">Português Brasileiro — Aula 1</h1>
+        <p><strong>Alumno:</strong> <span id="print-nome"></span></p>
+        <p><strong>Email:</strong> <span id="print-email"></span></p>
+        <p><strong>Fecha:</strong> <span id="print-data"></span></p>
+    </div>
+
+    <!-- SEÇÃO 0: Identificação -->
+    <section id="sec-identificacao" class="section-container fade-in" style="min-height: 80vh;">
+        <div class="max-w-md mx-auto w-full card mt-10">
+            <h2 class="poppins text-2xl font-bold mb-4 text-[#3E2723]">👋 ¡Bienvenido/a!</h2>
+            <p class="mb-4 text-gray-600">Antes de empezar, completá tus datos para el reporte final.</p>
+            <div class="flex flex-col gap-4">
+                <div>
+                    <label class="block text-sm font-bold mb-1">Nombre completo</label>
+                    <input type="text" id="aluno-nome" class="input-box w-full" placeholder="Ej: Juan Pérez" onchange="syncData()">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1">Email</label>
+                    <input type="email" id="aluno-email" class="input-box w-full" placeholder="juan@email.com" onchange="syncData()">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1">Fecha</label>
+                    <input type="date" id="aluno-data" class="input-box w-full" onchange="syncData()">
+                </div>
+            </div>
+            <button onclick="scrollToNext('sec-capa')" class="btn w-full mt-6">Comenzar la clase ▼</button>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 1: CAPA -->
+    <section id="sec-capa" class="section-container fade-in text-center">
+        <div class="inline-block bg-[#F5A623] text-white rounded-[40px] px-10 py-4 shadow-lg mb-6 transform hover:scale-105 transition" style="border-radius: 20px 60px 20px 60px;">
+            <h1 class="poppins text-6xl font-black">AULA 1</h1>
+        </div>
+        <h2 class="poppins text-3xl font-bold text-[#3E2723] mb-4">Pronomes, Verbos, Artigos e os Sons do Português 🇧🇷</h2>
+        <div class="mb-8">
+            <p class="text-2xl font-bold text-[#009739]">"Vamo que vamo! 🚀"</p>
+            <p class="text-sm text-gray-500 italic">(¡Vamos con todo! / ¡A darle!)</p>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-left max-w-4xl mx-auto mt-8">
+            <div class="card p-4 !border-l-0 border-t-4 border-[#F5A623]"><span class="text-xl">🗣️</span> Pronomes Pessoais</div>
+            <div class="card p-4 !border-l-0 border-t-4 border-[#009739]"><span class="text-xl">🔄</span> Verbos Irregulares</div>
+            <div class="card p-4 !border-l-0 border-t-4 border-[#002776]"><span class="text-xl">💬</span> Formal vs. Informal</div>
+            <div class="card p-4 !border-l-0 border-t-4 border-[#F5A623]"><span class="text-xl">📝</span> Artigos e Contrações</div>
+            <div class="card p-4 !border-l-0 border-t-4 border-[#009739]"><span class="text-xl">🔢</span> Numerais</div>
+            <div class="card p-4 !border-l-0 border-t-4 border-[#002776]"><span class="text-xl">🎯</span> O Verbo "Pegar"</div>
+            <div class="card p-4 !border-l-0 border-t-4 border-[#F5A623]"><span class="text-xl">🔤</span> Possessivos</div>
+            <div class="card p-4 !border-l-0 border-t-4 border-[#009739]"><span class="text-xl">🔊</span> Fonética</div>
+            <div class="card p-4 !border-l-0 border-t-4 border-[#002776]"><span class="text-xl">🎮</span> Jogos Interativos</div>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-aquecimento')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 2: AQUECIMENTO -->
+    <section id="sec-aquecimento" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-6">🎬 Para começar...</h2>
+        <div class="bg-gray-800 text-white w-full h-64 rounded-xl flex items-center justify-center mb-6 shadow-lg border-4 border-[#3E2723] video-placeholder">
+            <div class="text-center">
+                <span class="text-5xl block mb-2">▶️</span>
+                <p class="poppins">Vídeo BBC — Español vs. Português</p>
+                <p class="text-sm text-gray-400 mt-2">Tu profesor(a) va a mostrar un video en clase.</p>
+            </div>
+        </div>
+        <div class="card">
+            <h3 class="font-bold mb-4">Mientras mirás el video, reflexioná:</h3>
+            <label class="block mb-2">1. ¿Qué diferencias notaste entre el español y el portugués?</label>
+            <textarea id="reflex-1" class="input-box w-full mb-4" rows="3" onchange="saveData()"></textarea>
+            
+            <label class="block mb-2">2. ¿Qué palabras pudiste entender sin ayuda?</label>
+            <textarea id="reflex-2" class="input-box w-full" rows="3" onchange="saveData()"></textarea>
+        </div>
+        <div class="bg-[#FFF3E0] border-l-4 border-[#FF9800] p-4 rounded mt-4">
+            <p>💡 <strong>Dato curioso:</strong> El portugués y el español comparten aproximadamente un <strong>89% de similitud léxica</strong>. ¡Eso significa que ya sabés mucho más de lo que pensás!</p>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-pronomes')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 3: PRONOMES PESSOAIS -->
+    <section id="sec-pronomes" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-6">🗣️ PRONOMES PESSOAIS</h2>
+        
+        <div class="grid md:grid-cols-2 gap-8 mb-6">
+            <div>
+                <h3 class="font-bold mb-2">Pronomes Retos</h3>
+                <table>
+                    <tr><th>NÚMERO</th><th>PESSOA</th><th>PRONOMES</th></tr>
+                    <tr><td>Singular</td><td>1ª</td><td>EU</td></tr>
+                    <tr><td></td><td>2ª</td><td>TU</td></tr>
+                    <tr><td></td><td>3ª</td><td>ELE, ELA</td></tr>
+                    <tr><td>Plural</td><td>1ª</td><td>NÓS</td></tr>
+                    <tr><td></td><td>2ª</td><td>VÓS</td></tr>
+                    <tr><td></td><td>3ª</td><td>ELES, ELAS</td></tr>
+                </table>
+            </div>
+            <div>
+                <div class="comparacion h-full flex flex-col justify-center">
+                    <h3 class="font-bold text-[#009739] mb-2">🔍 Comparación con el español</h3>
+                    <p><strong>Yo</strong> = Eu<br>
+                    <strong>Tú / Vos</strong> = Tu / Você<br>
+                    <strong>Él / Ella</strong> = Ele / Ela<br>
+                    <strong>Nosotros</strong> = Nós / A gente<br>
+                    <strong>Vosotros / Ustedes</strong> = Vocês<br>
+                    <strong>Ellos / Ellas</strong> = Eles / Elas</p>
+                    <div class="mt-4 bg-white p-3 rounded text-sm text-red-600 border border-red-200">
+                        ⚠️ <strong>¡Ojo!</strong> En Brasil casi nadie usa 'VÓS'. Es arcaico. 'TU' tiene un uso regional que veremos pronto.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="font-bold mb-4">📝 Exercício 1: Complete a tabela do Presente do Indicativo</h3>
+            <p class="text-sm mb-4 text-gray-600">Completá los espacios en blanco. (Verbos regulares)</p>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-center">
+                    <tr><th>Pronomes</th><th>1ª conj. FALAR</th><th>2ª conj. ENTENDER</th><th>3ª conj. ABRIR</th></tr>
+                    <tr><td class="font-bold">Eu</td>
+                        <td><input type="text" id="ex1-1" data-ans="falo" class="input-box w-20 text-center mx-auto" placeholder="fal___" onchange="saveData()"></td>
+                        <td>entendo</td>
+                        <td><input type="text" id="ex1-2" data-ans="abro" class="input-box w-20 text-center mx-auto" placeholder="abr___" onchange="saveData()"></td>
+                    </tr>
+                    <tr><td class="font-bold">Tu</td>
+                        <td>fala(s)</td>
+                        <td><input type="text" id="ex1-3" data-ans="entendes" class="input-box w-24 text-center mx-auto" placeholder="entend___" onchange="saveData()"></td>
+                        <td>abre(s)</td>
+                    </tr>
+                    <tr><td class="font-bold">Você/Ele/Ela</td><td>fala</td><td>entende</td><td>abre</td></tr>
+                    <tr><td class="font-bold">Nós</td><td>falamos</td><td>entendemos</td><td>abrimos</td></tr>
+                    <tr><td class="font-bold">Vocês/Eles/Elas</td>
+                        <td><input type="text" id="ex1-4" data-ans="falam" class="input-box w-20 text-center mx-auto" placeholder="fal___" onchange="saveData()"></td>
+                        <td><input type="text" id="ex1-5" data-ans="entendem" class="input-box w-24 text-center mx-auto" placeholder="entend___" onchange="saveData()"></td>
+                        <td>abrem</td>
+                    </tr>
+                </table>
+            </div>
+            <button onclick="checkAnswers('ex1-1', 'ex1')" class="btn mt-4">✅ Verificar</button>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-verbos-irregulares')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 4: VERBOS IRREGULARES -->
+    <section id="sec-verbos-irregulares" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-2">🔄 Presente do Indicativo</h2>
+        <h3 class="text-xl mb-6 text-gray-600">Verbos Irregulares (1ª e 2ª conjugações)</h3>
+
+        <div class="card">
+            <h3 class="font-bold mb-4">Completá la tabla con los verbos irregulares</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-center">
+                    <tr><th>Pronomes</th><th>IR (ir)</th><th>SER (ser)</th><th>ESTAR (estar)</th><th>TER (tener)</th><th>QUERER (querer)</th></tr>
+                    <tr><td class="font-bold">Eu</td><td>vou</td><td>sou</td>
+                        <td><input type="text" id="ex2-1" data-ans="estou" class="input-box w-16 text-center mx-auto" onchange="saveData()"></td>
+                        <td>tenho</td>
+                        <td><input type="text" id="ex2-2" data-ans="quero" class="input-box w-16 text-center mx-auto" onchange="saveData()"></td>
+                    </tr>
+                    <tr><td class="font-bold">Tu</td><td>vai(s)</td><td>é(s)</td>
+                        <td><input type="text" id="ex2-3" data-ans="estás" class="input-box w-16 text-center mx-auto" onchange="saveData()"></td>
+                        <td><input type="text" id="ex2-4" data-ans="tens" class="input-box w-16 text-center mx-auto" onchange="saveData()"></td>
+                        <td><input type="text" id="ex2-5" data-ans="queres" class="input-box w-16 text-center mx-auto" onchange="saveData()"></td>
+                    </tr>
+                    <tr><td class="font-bold">Você/Ele/Ela</td><td>vai</td>
+                        <td><input type="text" id="ex2-6" data-ans="é" class="input-box w-16 text-center mx-auto" onchange="saveData()"></td>
+                        <td>está</td>
+                        <td><input type="text" id="ex2-7" data-ans="tem" class="input-box w-16 text-center mx-auto" onchange="saveData()"></td>
+                        <td>quer</td>
+                    </tr>
+                    <tr><td class="font-bold">Nós</td>
+                        <td><input type="text" id="ex2-8" data-ans="vamos" class="input-box w-16 text-center mx-auto" onchange="saveData()"></td>
+                        <td>somos</td>
+                        <td><input type="text" id="ex2-9" data-ans="estamos" class="input-box w-20 text-center mx-auto" onchange="saveData()"></td>
+                        <td>temos</td>
+                        <td><input type="text" id="ex2-10" data-ans="queremos" class="input-box w-20 text-center mx-auto" onchange="saveData()"></td>
+                    </tr>
+                    <tr><td class="font-bold">Vocês/Eles</td><td>vão</td>
+                        <td><input type="text" id="ex2-11" data-ans="são" class="input-box w-16 text-center mx-auto" onchange="saveData()"></td>
+                        <td>estão</td><td>têm</td><td>querem</td>
+                    </tr>
+                </table>
+            </div>
+            <button onclick="checkAnswers('ex2-1', 'ex2')" class="btn mt-4">✅ Verificar todo</button>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-assassinando')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 5: ASSASSINANDO O PORTUGUÊS -->
+    <section id="sec-assassinando" class="section-container fade-in bg-[#FFC107] rounded-3xl p-8 shadow-inner my-10">
+        <h2 class="poppins text-5xl font-black text-[#3E2723] mb-6">🔫 ASSASSINANDO O PORTUGUÊS</h2>
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <ul class="text-3xl font-bold poppins text-white drop-shadow-md space-y-4">
+                    <li>SOU → <span class="text-[#3E2723]">SÔ</span></li>
+                    <li>ESTÁ → <span class="text-[#3E2723]">TÁ</span></li>
+                    <li>VAMOS → <span class="text-[#3E2723]">VAMO</span></li>
+                    <li>FALAR → <span class="text-[#3E2723]">FALÁ</span></li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <p class="mb-4 text-lg">🗣️ En el día a día, los brasileños "asesinan" su propio idioma acortando palabras. Es como cuando los argentinos dicen "vamo" en vez de "vamos" o "pa" en vez de "para". ¡Es igual!</p>
+                
+                <h4 class="font-bold mb-3">¿Cómo dirían los brasileños en la calle?</h4>
+                <div class="space-y-3">
+                    <div>
+                        <p class="text-sm text-gray-500">Eu estou bem</p>
+                        <input type="text" id="ex3-1" data-ans="eu tô bem|tô bem" class="input-box w-full" placeholder="Escribí tu respuesta..." onchange="saveData()">
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Nós vamos sair</p>
+                        <input type="text" id="ex3-2" data-ans="a gente vai sair|vamo sair|vamos sair|vamos" class="input-box w-full" placeholder="Escribí tu respuesta..." onchange="saveData()">
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Eu sou do Brasil</p>
+                        <input type="text" id="ex3-3" data-ans="eu sô do brasil|sô do brasil" class="input-box w-full" placeholder="Escribí tu respuesta..." onchange="saveData()">
+                    </div>
+                </div>
+                <button onclick="checkAnswersFuzzy('ex3')" class="btn mt-4 w-full">✅ Verificar</button>
+            </div>
+        </div>
+        <div class="scroll-down text-white" onclick="scrollToNext('sec-tu-voce')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 6: TU, VOCÊ, SENHOR, SENHORA -->
+    <section id="sec-tu-voce" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold italic text-[#3E2723] mb-6">TU, VOCÊ, SENHOR, SENHORA</h2>
+        <div class="card max-w-2xl mx-auto">
+            <table>
+                <tr><th colspan="2" class="text-center">Principales pronombres para dirigirse al interlocutor</th></tr>
+                <tr class="font-bold bg-gray-100"><td>Singular</td><td>Plural</td></tr>
+                <tr><td>Tu – Você <span class="text-sm text-gray-500 font-normal">(Informal)</span></td><td>Vocês</td></tr>
+                <tr><td>O senhor / A senhora <span class="text-sm text-gray-500 font-normal">(Formal)</span></td><td>Os senhores / As senhoras</td></tr>
+            </table>
+            <div class="comparacion mt-6">
+                <p>🇦🇷 En Argentina usan 'vos/tú' (informal) y 'usted' (formal).<br>
+                🇧🇷 En Brasil es parecido: 'você/tu' (informal) y 'o senhor/a senhora' (formal).</p>
+            </div>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-tu-vai')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 7: TU VAI OU TU VAIS? -->
+    <section id="sec-tu-vai" class="section-container fade-in bg-[#3E2723] text-white rounded-3xl p-8 my-10">
+        <h2 class="poppins text-4xl font-bold text-[#F5A623] mb-6 text-center">TU VAI OU TU VAIS?</h2>
+        
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="bg-white text-black p-6 rounded-xl">
+                <p class="mb-4">En la mayoría de Brasil, se usa <strong>VOCÊ</strong>.</p>
+                <p class="mb-4">En el sur (Rio Grande do Sul), se usa <strong>TU</strong> con la conjugación correcta (<em class="text-[#009739]">tu vais</em>).</p>
+                <p class="mb-4">Pero en muchos lugares, la gente dice <strong>"tu vai"</strong> (¡sin conjugar!). Esto es <u>muy común en el habla informal</u>, aunque gramaticalmente incorrecto.</p>
+            </div>
+            
+            <div class="bg-[#2D1B18] p-6 rounded-xl border border-[#F5A623]">
+                <h3 class="font-bold text-[#F5A623] mb-4">📝 Mini Quiz</h3>
+                
+                <div class="mb-4 quiz-container">
+                    <p class="mb-2">1. En São Paulo, ¿qué pronombre se usa más?</p>
+                    <label class="block"><input type="radio" name="quiz1" value="a" onchange="saveData()"> a) Tu</label>
+                    <label class="block"><input type="radio" name="quiz1" value="b" data-ans="true" onchange="saveData()"> b) Você</label>
+                    <label class="block"><input type="radio" name="quiz1" value="c" onchange="saveData()"> c) Vós</label>
+                </div>
+                
+                <div class="mb-4 quiz-container">
+                    <p class="mb-2">2. "Tu vai" es gramaticalmente:</p>
+                    <label class="block"><input type="radio" name="quiz2" value="a" onchange="saveData()"> a) Correcto</label>
+                    <label class="block"><input type="radio" name="quiz2" value="b" data-ans="true" onchange="saveData()"> b) Incorrecto, pero muy usado</label>
+                </div>
+                
+                <button onclick="checkRadios('quiz')" class="btn bg-[#F5A623] text-[#3E2723] hover:bg-[#FFC107]">✅ Validar Quiz</button>
+            </div>
+        </div>
+        <div class="scroll-down text-[#F5A623]" onclick="scrollToNext('sec-ce')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 8: CÊ -->
+    <section id="sec-ce" class="section-container fade-in">
+        <h2 class="poppins text-6xl font-black text-[#002776] mb-2">CÊ</h2>
+        <h3 class="text-xl mb-6 text-gray-500">O português ultra informal</h3>
+        
+        <div class="card mb-6">
+            <p class="text-xl mb-2">✅ "<strong>CÊ</strong> vai pra aula hoje?" <span class="text-sm text-gray-500">(cê = você, como sujeto)</span></p>
+            <p class="text-xl">❌ "A Maria vai pra aula com <strong>VOCÊ</strong>" <span class="text-sm text-gray-500">(aquí NO se puede usar "cê")</span></p>
+            
+            <div class="bg-red-50 border-l-4 border-red-500 p-4 mt-4">
+                ⚠️ <strong>Regla de oro:</strong> 'Cê' solo se usa como SUJETO de la frase. Después de preposición (com, para, de...) se debe usar 'você' completo.
+            </div>
+        </div>
+
+        <div class="bg-[#FAFAFA] border-2 border-[#002776] border-dashed rounded-xl p-6 text-center">
+            <h4 class="font-bold text-[#002776] mb-4">Nivel Avanzado de la Calle 🇧🇷</h4>
+            <p class="text-2xl font-black text-[#3E2723] mb-4">"XA QUEU PEG SAÍ PCÊ"</p>
+            <button onclick="document.getElementById('reveal-ce').classList.toggle('hidden')" class="btn bg-[#002776] mb-4">🔍 Revelar traducción</button>
+            <div id="reveal-ce" class="hidden text-xl font-bold text-[#009739]">
+                "Deixa que eu pego isso aí para você"
+            </div>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-senhor-senhora')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 9: SENHOR / SENHORA -->
+    <section id="sec-senhor-senhora" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-6">SENHOR / SENHORA</h2>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="card">
+                <h3 class="font-bold text-[#F5A623] mb-4 text-xl">¿Cuándo se usa?</h3>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>Diferencia de edad (hacia personas mayores)</li>
+                    <li>Diferencia jerárquica (jefes, autoridades)</li>
+                    <li>Situaciones comerciales (clientes)</li>
+                    <li>Para marcar distancia y respeto</li>
+                </ul>
+            </div>
+            
+            <div class="card border-l-4 border-red-500">
+                <h3 class="font-bold text-red-500 mb-4 text-xl">Empleo Irónico 🤨</h3>
+                <p class="italic">Padre al hijo:</p>
+                <p class="font-bold bg-gray-100 p-2 rounded mb-2">"– Não acredito que o senhor tirou nota baixa de novo!"</p>
+                <p class="text-sm text-gray-600">A veces los padres usan 'senhor' con sus hijos de forma irónica para retarlos.</p>
+            </div>
+        </div>
+
+        <div class="mt-6 bg-[#002776] text-white p-6 rounded-xl">
+            <h3 class="font-bold text-[#F5A623] mb-2">⚠️ ATENCIÓN: El síndrome de la vejez</h3>
+            <p class="italic mb-2">"– Professora, a senhora teria um tempinho para conversar comigo?"</p>
+            <p class="italic font-bold mb-4">"– Senhora, não, por favor. Senhora está no céu. Pode me chamar de você."</p>
+            <p class="text-sm">Muchos brasileños se sienten "viejos" cuando los tratan de señor/señora y te pedirán que los trates de "você". ¡En Brasil somos muy informales!</p>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-a-gente')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 10: A GENTE / NÓS -->
+    <section id="sec-a-gente" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-6">🇧🇷 A GENTE / NÓS vs 🇦🇷 NOSOTROS</h2>
+        
+        <div class="card">
+            <p class="mb-4"><strong>A GENTE</strong> = Nosotros (Gramaticalmente es singular: "A gente VAI")</p>
+            <p class="mb-4"><strong>GENTE</strong> = Personas ("Tinha muita gente na festa")</p>
+            
+            <h3 class="font-bold mt-6 mb-4 border-t pt-4">📝 Exercício: ¿Qué significa en cada frase?</h3>
+            
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center border-b pb-2">
+                    <p>1. A gente vai ao cinema hoje.</p>
+                    <select id="ex-agente-1" class="input-box w-full sm:w-40 mt-2 sm:mt-0" onchange="saveData()">
+                        <option value="">Seleccionar...</option>
+                        <option value="nosotros">Nosotros</option>
+                        <option value="personas">Personas</option>
+                    </select>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center border-b pb-2">
+                    <p>2. Tinha muita gente na festa.</p>
+                    <select id="ex-agente-2" class="input-box w-full sm:w-40 mt-2 sm:mt-0" onchange="saveData()">
+                        <option value="">Seleccionar...</option>
+                        <option value="nosotros">Nosotros</option>
+                        <option value="personas">Personas</option>
+                    </select>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center border-b pb-2">
+                    <p>3. A gente precisa estudar mais.</p>
+                    <select id="ex-agente-3" class="input-box w-full sm:w-40 mt-2 sm:mt-0" onchange="saveData()">
+                        <option value="">Seleccionar...</option>
+                        <option value="nosotros">Nosotros</option>
+                        <option value="personas">Personas</option>
+                    </select>
+                </div>
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center pb-2">
+                    <p>4. Que gente simpática!</p>
+                    <select id="ex-agente-4" class="input-box w-full sm:w-40 mt-2 sm:mt-0" onchange="saveData()">
+                        <option value="">Seleccionar...</option>
+                        <option value="nosotros">Nosotros</option>
+                        <option value="personas">Personas</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="checkSelects('ex-agente', ['nosotros', 'personas', 'nosotros', 'personas'])" class="btn mt-4">✅ Verificar</button>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-tp1')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 11: TP1 -->
+    <section id="sec-tp1" class="section-container fade-in bg-[#e8f5e9] rounded-3xl my-10 border-4 border-[#009739]">
+        <h2 class="poppins text-4xl font-bold text-[#009739] mb-4">📚 TP1 — Práticas Linguísticas</h2>
+        <h3 class="text-xl mb-4 font-bold">Fronteiras Brasileiras</h3>
+        <p class="mb-4">Para el TP1, van a investigar las prácticas lingüísticas en las fronteras de Brasil con países hispanohablantes (Ej: Foz do Iguaçu / Puerto Iguazú / Ciudad del Este). ¿Cómo se comunican? ¿Mezclan los idiomas (Portuñol)?</p>
+        <label class="font-bold block mb-2">Tus anotaciones / ideas para el TP1:</label>
+        <textarea id="tp1-notes" class="input-box w-full h-32" placeholder="Escribí tus ideas acá..." onchange="saveData()"></textarea>
+        <div class="scroll-down" onclick="scrollToNext('sec-artigos')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 12: ARTIGOS -->
+    <section id="sec-artigos" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-6">📝 ARTIGOS DEFINIDOS E INDEFINIDOS</h2>
+        
+        <div class="card">
+            <h3 class="font-bold mb-4">Completá la tabla con los artículos</h3>
+            <div class="overflow-x-auto">
+                <table class="text-center">
+                    <tr><th></th><th colspan="2">Artigos definidos</th><th colspan="2">Artigos indefinidos</th></tr>
+                    <tr class="bg-gray-100 font-bold"><td></td><td>Masculino</td><td>Feminino</td><td>Masculino</td><td>Feminino</td></tr>
+                    <tr><td class="font-bold">Singular</td><td>o</td><td>a</td><td>um</td><td>uma</td></tr>
+                    <tr><td class="font-bold">Plural</td>
+                        <td><input type="text" id="ex-art-1" data-ans="os" class="input-box w-16 text-center mx-auto" onchange="saveData()"></td>
+                        <td>as</td>
+                        <td><input type="text" id="ex-art-2" data-ans="uns" class="input-box w-16 text-center mx-auto" onchange="saveData()"></td>
+                        <td>umas</td>
+                    </tr>
+                </table>
+            </div>
+            <button onclick="checkAnswers('ex-art-1', 'ex-art')" class="btn mt-4">✅ Verificar</button>
+            
+            <div class="comparacion mt-6">
+                <p>🔍 <strong>En español:</strong> el/la/los/las, un/una/unos/unas.<br>
+                ¡Muy parecido! La diferencia principal es que en portugués el artículo definido masculino singular es <strong>'O'</strong> (no 'EL').</p>
+            </div>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-contracoes')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 13: CONTRAÇÕES -->
+    <section id="sec-contracoes" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-2">AGORA QUE COMPLICA 😅</h2>
+        <h3 class="text-2xl mb-6 text-[#002776] font-bold">PREPOSIÇÕES + ARTIGOS</h3>
+        
+        <div class="card mb-8">
+            <h3 class="font-bold mb-4">Exercício: Completá las contracciones de la tabla</h3>
+            <div class="overflow-x-auto">
+                <table class="text-center text-sm">
+                    <tr><th>Preposição</th><th>O</th><th>A</th><th>OS</th><th>AS</th><th>UM</th><th>UMA</th></tr>
+                    <tr><td class="font-bold">A</td>
+                        <td><input type="text" id="ex-cont-1" data-ans="ao" class="input-box w-12 p-1 text-center" onchange="saveData()"></td>
+                        <td><input type="text" id="ex-cont-2" data-ans="à" class="input-box w-12 p-1 text-center" onchange="saveData()"></td>
+                        <td>aos</td><td>às</td><td>a um</td><td>a uma</td>
+                    </tr>
+                    <tr><td class="font-bold">DE</td>
+                        <td>do</td>
+                        <td><input type="text" id="ex-cont-3" data-ans="da" class="input-box w-12 p-1 text-center" onchange="saveData()"></td>
+                        <td>dos</td><td>das</td>
+                        <td><input type="text" id="ex-cont-4" data-ans="de um" class="input-box w-16 p-1 text-center" onchange="saveData()"></td>
+                        <td>de uma</td>
+                    </tr>
+                    <tr><td class="font-bold">EM</td>
+                        <td><input type="text" id="ex-cont-5" data-ans="no" class="input-box w-12 p-1 text-center" onchange="saveData()"></td>
+                        <td>na</td><td>nos</td>
+                        <td><input type="text" id="ex-cont-6" data-ans="nas" class="input-box w-12 p-1 text-center" onchange="saveData()"></td>
+                        <td><input type="text" id="ex-cont-7" data-ans="num" class="input-box w-12 p-1 text-center" onchange="saveData()"></td>
+                        <td><input type="text" id="ex-cont-8" data-ans="numa" class="input-box w-12 p-1 text-center" onchange="saveData()"></td>
+                    </tr>
+                    <tr><td class="font-bold">POR</td>
+                        <td>pelo</td>
+                        <td><input type="text" id="ex-cont-9" data-ans="pela" class="input-box w-12 p-1 text-center" onchange="saveData()"></td>
+                        <td>pelos</td>
+                        <td><input type="text" id="ex-cont-10" data-ans="pelas" class="input-box w-12 p-1 text-center" onchange="saveData()"></td>
+                        <td>por um</td><td>por uma</td>
+                    </tr>
+                </table>
+            </div>
+            <button onclick="checkAnswers('ex-cont-1', 'ex-cont')" class="btn mt-4">✅ Verificar Tabla</button>
+        </div>
+
+        <div class="card">
+            <h3 class="font-bold mb-4">Completá las frases con la contracción correcta</h3>
+            <ol class="space-y-3 list-decimal pl-5">
+                <li>Eu moro <select id="ex-frase-1" class="input-box w-20 inline-block p-1" onchange="saveData()"><option></option><option value="no">no</option><option value="na">na</option><option value="do">do</option></select> Brasil. (em + o)</li>
+                <li>Ela é <select id="ex-frase-2" class="input-box w-20 inline-block p-1" onchange="saveData()"><option></option><option value="da">da</option><option value="do">do</option><option value="na">na</option></select> Argentina. (de + a)</li>
+                <li>Vamos <select id="ex-frase-3" class="input-box w-20 inline-block p-1" onchange="saveData()"><option></option><option value="a">a</option><option value="à">à</option><option value="ao">ao</option></select> praia! (a + a)</li>
+                <li>O livro é <select id="ex-frase-4" class="input-box w-20 inline-block p-1" onchange="saveData()"><option></option><option value="da">da</option><option value="de">de</option><option value="do">do</option></select> professor. (de + o)</li>
+                <li>Estamos <select id="ex-frase-5" class="input-box w-20 inline-block p-1" onchange="saveData()"><option></option><option value="no">no</option><option value="na">na</option><option value="em">em</option></select> sala de aula. (em + a)</li>
+                <li>Ele passou <select id="ex-frase-6" class="input-box w-20 inline-block p-1" onchange="saveData()"><option></option><option value="por">por</option><option value="pelo">pelo</option><option value="pela">pela</option></select> parque. (por + o)</li>
+            </ol>
+            <button onclick="checkSelects('ex-frase', ['no', 'da', 'à', 'do', 'na', 'pelo'])" class="btn mt-4">✅ Verificar Frases</button>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-numerais')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 14: NUMERAIS -->
+    <section id="sec-numerais" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-4">🔢 NUMERAIS</h2>
+        <div class="bg-[#FFF3E0] p-4 rounded-xl border border-[#F5A623] mb-6">
+            <p class="font-bold">⚠️ Atención a los géneros:</p>
+            <p>1 = um (masculino) / uma (feminino)</p>
+            <p>2 = dois (masculino) / duas (feminino)</p>
+        </div>
+
+        <div class="card mb-8">
+            <h3 class="font-bold mb-4">Tabela de Números (Completá los espacios)</h3>
+            <div id="numbers-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2 text-sm">
+                <!-- Generado por JS -->
+            </div>
+            <button onclick="checkAnswers('num-5', 'num')" class="btn mt-4">✅ Verificar Números</button>
+        </div>
+
+        <div class="card bg-[#002776] text-white !border-l-0 border-t-4 border-[#F5A623]">
+            <h3 class="font-bold mb-4 text-[#F5A623] text-xl">🎲 BINGO DOS NÚMEROS</h3>
+            <p class="mb-4">Hacé clic para sortear un número. Tu profesor puede organizar un bingo en clase.</p>
+            <div class="text-center">
+                <button onclick="sortearBingo()" class="btn bg-[#F5A623] text-[#3E2723] text-xl px-8 py-4 rounded-full shadow-lg">Sortear Número</button>
+                <div id="bingo-result" class="mt-6 text-6xl poppins font-black text-white h-24 flex flex-col items-center justify-center">
+                    --
+                </div>
+                <div id="bingo-text" class="text-2xl text-[#F5A623] mt-2 h-8"></div>
+            </div>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-pegar')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 15: VERBO PEGAR -->
+    <section id="sec-pegar" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-2">🎯 AS 1000 FACES DO VERBO "PEGAR"</h2>
+        <p class="text-xl text-gray-600 mb-6">¡Este verbo tiene más significados que la palabra 'onda' en Argentina! 😄</p>
+        
+        <div class="card">
+            <h3 class="font-bold mb-4">¿Qué significa 'pegar' en cada frase?</h3>
+            <p class="text-sm mb-4">Seleccioná el significado correcto para cada contexto.</p>
+            
+            <div id="pegar-exercises" class="space-y-4">
+                <!-- Generado por JS -->
+            </div>
+            <button onclick="checkSelectsClass('pegar-select')" class="btn mt-6">✅ Verificar todas</button>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-possessivos')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 16: PRONOMES POSSESSIVOS -->
+    <section id="sec-possessivos" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-6">🔤 PRONOMES POSSESSIVOS</h2>
+        
+        <div class="card overflow-x-auto mb-6">
+            <table>
+                <tr><th>Pessoa</th><th>Masc. Sing.</th><th>Fem. Sing.</th><th>Masc. Plural</th><th>Fem. Plural</th></tr>
+                <tr><td class="font-bold">Eu</td><td>meu</td><td>minha</td><td>meus</td><td>minhas</td></tr>
+                <tr><td class="font-bold">Tu/Você</td><td>teu/seu</td><td>tua/sua</td><td>teus/seus</td><td>tuas/suas</td></tr>
+                <tr><td class="font-bold">Ele/Ela</td><td>seu (dele/dela)</td><td>sua (dele/dela)</td><td>seus</td><td>suas</td></tr>
+                <tr><td class="font-bold">Nós</td><td>nosso</td><td>nossa</td><td>nossos</td><td>nossas</td></tr>
+                <tr><td class="font-bold">Vocês/Eles</td><td>seu (deles/delas)</td><td>sua</td><td>seus</td><td>suas</td></tr>
+            </table>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-[#FFF3E0] p-6 rounded-xl border border-[#F5A623]">
+                <h3 class="font-bold text-[#3E2723] mb-2">⚠️ DELE e DELA (Para evitar ambigüedad)</h3>
+                <p class="line-through text-gray-500">"Mário e seu amigo chegaram."</p>
+                <p class="text-sm text-gray-600 mb-2">(¿El amigo de Mário o el amigo de la persona que habla?)</p>
+                <p class="font-bold text-[#009739]">"O Mário e o amigo DELE chegaram."</p>
+                <p class="text-sm text-gray-600">(Claro: el amigo de él/Mário)</p>
+            </div>
+            
+            <div class="card !m-0">
+                <h3 class="font-bold mb-3">📝 Completá:</h3>
+                <ol class="space-y-3 list-decimal pl-5">
+                    <li>Eu amo a <input type="text" id="ex-poss-1" data-ans="minha" class="input-box w-24 p-1" onchange="saveData()"> família.</li>
+                    <li>Onde estão os <input type="text" id="ex-poss-2" data-ans="seus|teus" class="input-box w-24 p-1" onchange="saveData()"> livros? (tu/você)</li>
+                    <li>A Maria perdeu o celular <input type="text" id="ex-poss-3" data-ans="dela" class="input-box w-24 p-1" onchange="saveData()">.</li>
+                    <li><input type="text" id="ex-poss-4" data-ans="nossa" class="input-box w-24 p-1" onchange="saveData()"> casa é muito bonita! (nós)</li>
+                </ol>
+                <button onclick="checkAnswersFuzzy('ex-poss')" class="btn mt-3 py-1">✅</button>
+            </div>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-fonetica')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 17: FONÉTICA -->
+    <section id="sec-fonetica" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-6">🔊 DIFERENÇAS FONÉTICAS</h2>
+        
+        <div class="card">
+            <p class="mb-4">Escribí un ejemplo en portugués para cada regla (buscá en internet o preguntale al profe):</p>
+            <div class="overflow-x-auto">
+                <table class="text-sm">
+                    <tr><th>Observação</th><th>Ejemplo</th></tr>
+                    <tr><td>a) A letra "v" tem pronúncia diferente de "b" (labiodental)</td><td><input type="text" id="fon-1" class="input-box w-full p-1" value="Bolívia (vocalizar el V)" onchange="saveData()"></td></tr>
+                    <tr><td>b) Há sons nasais inexistentes em espanhol (~, ão)</td><td><input type="text" id="fon-2" class="input-box w-full p-1" placeholder="Ej: pão, não..." onchange="saveData()"></td></tr>
+                    <tr><td>c) O dígrafo "ch" é pronunciado como [ʃ] (como 'sh' en inglés)</td><td><input type="text" id="fon-3" class="input-box w-full p-1" placeholder="Ej: chuva, chamar..." onchange="saveData()"></td></tr>
+                    <tr><td>d) As letras "s" e "z" podem ter som de [z] zumbido</td><td><input type="text" id="fon-4" class="input-box w-full p-1" placeholder="Ej: casa, zero..." onchange="saveData()"></td></tr>
+                    <tr><td>e) A letra "g" e "j" com E/I tem som de [ʒ] (como 'll' en BsAs suave)</td><td><input type="text" id="fon-5" class="input-box w-full p-1" placeholder="Ej: gente, janela..." onchange="saveData()"></td></tr>
+                    <tr><td>f) A letra "l" em final de sílaba soa como [u]</td><td><input type="text" id="fon-6" class="input-box w-full p-1" placeholder="Ej: Brasil, sol..." onchange="saveData()"></td></tr>
+                    <tr><td>g) "t" e "d" antes de [i] soam como [tʃ] y [dʒ] (chi / dyi)</td><td><input type="text" id="fon-7" class="input-box w-full p-1" placeholder="Ej: dia, tia..." onchange="saveData()"></td></tr>
+                </table>
+            </div>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-alfabeto')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 18: O ALFABETO -->
+    <section id="sec-alfabeto" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-6">🔤 O ALFABETO BRASILEIRO</h2>
+        
+        <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-9 gap-2 mb-8 text-center" id="alfabeto-grid">
+            <!-- Gerado por JS -->
+        </div>
+
+        <div class="card bg-[#009739] text-white !border-l-0 border-t-4 border-[#002776]">
+            <h3 class="font-bold text-xl mb-4">🎯 Jogo: Soletra aí! (¡Deletreá!)</h3>
+            <p class="mb-4">Elegí las letras en el orden correcto para formar la palabra mostrada:</p>
+            <div class="text-center">
+                <div id="soletra-palavra" class="text-4xl font-black poppins mb-4 tracking-widest text-[#F5A623]">BRASIL</div>
+                <div id="soletra-resultado" class="flex justify-center gap-2 mb-6 h-10"></div>
+                <div id="soletra-botoes" class="flex flex-wrap justify-center gap-2 max-w-2xl mx-auto">
+                    <!-- Botoes -->
+                </div>
+                <div class="mt-6 flex justify-center gap-4">
+                    <button onclick="checkSoletra()" class="btn bg-[#002776]">✅ Verificar</button>
+                    <button onclick="resetSoletra()" class="btn bg-gray-600">🔄 Reiniciar</button>
+                    <button onclick="nextSoletra()" class="btn bg-[#F5A623] text-[#3E2723]">⏭️ Próxima</button>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-down text-[#009739]" onclick="scrollToNext('sec-revisao')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 20: REVISÃO FINAL -->
+    <section id="sec-revisao" class="section-container fade-in">
+        <h2 class="poppins text-4xl font-bold text-[#3E2723] mb-6">📊 Revisão da Aula 1</h2>
+        
+        <div class="card">
+            <h3 class="font-bold mb-4">¿Cómo te fue hoy? (Auto-evaluación)</h3>
+            <p class="text-sm text-gray-600 mb-4">Marcá del 1 (difícil) al 5 (fácil) cómo sentís que aprendiste cada tema:</p>
+            
+            <div id="auto-eval-grid" class="space-y-3 mb-6">
+                <!-- Gerado por JS -->
+            </div>
+
+            <label class="block font-bold mb-2">¿Qué fue lo más difícil de la clase de hoy?</label>
+            <textarea id="rev-dificil" class="input-box w-full mb-4" rows="2" onchange="saveData()"></textarea>
+
+            <label class="block font-bold mb-2">¿Qué fue lo más divertido o interesante?</label>
+            <textarea id="rev-divertido" class="input-box w-full mb-4" rows="2" onchange="saveData()"></textarea>
+        </div>
+        <div class="scroll-down" onclick="scrollToNext('sec-export')">▼</div>
+    </section>
+
+    <!-- SEÇÃO 21: EXPORTAR PDF -->
+    <section id="sec-export" class="section-container fade-in text-center">
+        <h2 class="poppins text-5xl font-black text-[#009739] mb-4">🎉 Parabéns!</h2>
+        <p class="text-xl mb-8">¡Terminaste la Aula 1 con éxito! Vamo que vamo.</p>
+        
+        <div class="max-w-md mx-auto card bg-[#FFF3E0] !border-l-0 border-t-8 border-[#F5A623]">
+            <h3 class="font-bold text-xl mb-4 text-[#3E2723]">📄 Generar Reporte</h3>
+            <p class="mb-6">Hacé clic abajo para generar un PDF con todas tus respuestas. Podés guardarlo o imprimirlo para entregárselo a tu profesor(a).</p>
+            <button onclick="preparaPrint()" class="btn bg-[#F5A623] text-[#3E2723] text-xl w-full py-4 rounded-xl shadow-lg hover:bg-[#FFC107]">🖨️ Exportar PDF</button>
+            <button onclick="limpiarDatos()" class="mt-4 text-red-500 underline text-sm">🗑️ Limpiar todas mis respuestas</button>
+        </div>
+        
+        <footer class="mt-20 text-gray-500 text-sm no-print">
+            Curso de Português Brasileiro para Hispanohablantes — Aula 1 de 7 — 2026
+        </footer>
+    </section>
+
+    <button class="fab no-print" onclick="preparaPrint()">📄 PDF</button>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // DATA STRUCTURES
+        const numerais = [
+            {n: 0, t: 'zero'}, {n: 1, t: 'um / uma'}, {n: 2, t: 'dois / duas'}, {n: 3, t: 'três'}, {n: 4, t: 'quatro'},
+            {n: 5, blank: 'cinco'}, {n: 6, blank: 'seis'}, {n: 7, t: 'sete'}, {n: 8, t: 'oito'}, {n: 9, t: 'nove'},
+            {n: 10, t: 'dez'}, {n: 11, t: 'onze'}, {n: 12, blank: 'doze'}, {n: 13, t: 'treze'}, {n: 14, t: 'catorze/quatorze'},
+            {n: 15, blank: 'quinze'}, {n: 16, t: 'dezesseis'}, {n: 17, t: 'dezessete'}, {n: 18, t: 'dezoito'}, {n: 19, blank: 'dezenove'},
+            {n: 20, t: 'vinte'}, {n: 21, t: 'vinte e um'}, {n: 22, blank: 'vinte e dois'}, {n: 23, t: 'vinte e três'}, {n: 24, blank: 'vinte e quatro'},
+            {n: 27, blank: 'vinte e sete'}, {n: 28, blank: 'vinte e oito'}, {n: 30, t: 'trinta'}, {n: 31, blank: 'trinta e um'}, {n: 32, blank: 'trinta e dois'},
+            {n: 40, t: 'quarenta'}, {n: 50, blank: 'cinquenta'}, {n: 60, t: 'sessenta'}, {n: 66, blank: 'sessenta e seis'}, {n: 70, t: 'setenta'},
+            {n: 73, blank: 'setenta e três'}, {n: 80, blank: 'oitenta'}, {n: 90, blank: 'noventa'}, {n: 97, blank: 'noventa e sete'}, {n: 100, t: 'cem'}
+        ];
+
+        const pegarFrases = [
+            { id: 1, f: "Acho que estou com febre. Peguei gripe?", opts: ["Contagiarse (enfermarse)", "Tomar con la mano", "Atrapar"], ans: "0" },
+            { id: 2, f: "Acabei pegando um táxi para chegar em casa.", opts: ["Buscar a alguien", "Tomar un transporte", "Pelear"], ans: "1" },
+            { id: 3, f: "A polícia não conseguiu pegar o bandido.", opts: ["Atrapar/capturar", "Ponerse de moda", "Llegar a tiempo"], ans: "0" },
+            { id: 4, f: "Então eu te pego às oito e meia. Combinado?", opts: ["Golpear", "Buscar a alguien", "Aceptar un trabajo"], ans: "1" },
+            { id: 5, f: "Os dois se desentenderam e acabaram se pegando feio.", opts: ["Pelear/golpearse", "Sorprender in fraganti", "Funcionar (señal)"], ans: "0" },
+            { id: 6, f: "Se eu não estivesse ocupado, eu pegava este trabalho.", opts: ["Tomar con la mano", "Aceptar (un trabajo)", "Contagiarse"], ans: "1" },
+            { id: 7, f: "Meu celular não pega direito no metrô.", opts: ["Atrapar", "Llegar a tiempo", "Funcionar (señal)"], ans: "2" },
+            { id: 8, f: "Já pensou se essa moda pega?", opts: ["Ponerse de moda / tener éxito", "Recibir condena", "Buscar a alguien"], ans: "0" }
+        ];
+
+        const alfabeto = [
+            ['A','á'],['B','bê'],['C','cê'],['D','dê'],['E','ê'],['F','efe'],['G','gê'],['H','agá'],['I','i'],
+            ['J','jota'],['K','ká'],['L','ele'],['M','eme'],['N','ene'],['O','ô'],['P','pê'],['Q','quê'],['R','erre'],
+            ['S','esse'],['T','tê'],['U','u'],['V','vê'],['W','dáblio'],['X','xis'],['Y','ípsilon'],['Z','zê']
+        ];
+
+        const autoAvalTemas = [
+            "Pronomes pessoais", "Verbos regulares e irregulares", "Tu / Você / Senhor", 
+            "A gente vs. Nós", "Artigos e contrações", "Numerais", "Verbo 'pegar'", 
+            "Pronomes possessivos", "Diferenças fonéticas e alfabeto"
+        ];
+
+        // INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNumerais();
+            renderPegar();
+            renderAlfabeto();
+            renderAutoEval();
+            buildMenu();
+            loadData();
+            
+            // Intersection Observer para animações
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
+
+        // GENERATORS
+        function renderNumerais() {
+            const grid = document.getElementById('numbers-grid');
+            let html = '';
+            numerais.forEach(item => {
+                html += `<div class="p-2 border rounded bg-white flex items-center justify-between">
+                    <span class="font-bold text-[#002776] w-6">${item.n}</span>`;
+                if(item.blank) {
+                    html += `<input type="text" id="num-${item.n}" data-ans="${item.blank}" class="num-input input-box w-24 p-1 text-xs" onchange="saveData()">`;
+                } else {
+                    html += `<span class="text-gray-600 text-xs">${item.t}</span>`;
+                }
+                html += `</div>`;
+            });
+            grid.innerHTML = html;
+        }
+
+        function renderPegar() {
+            const container = document.getElementById('pegar-exercises');
+            let html = '';
+            pegarFrases.forEach(item => {
+                html += `<div class="p-3 border rounded bg-gray-50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <p class="italic w-full md:w-2/3">"${item.f}"</p>
+                    <select id="pegar-${item.id}" data-ans="${item.ans}" class="pegar-select input-box w-full md:w-1/3 p-2 text-sm" onchange="saveData()">
+                        <option value="">Seleccionar...</option>`;
+                item.opts.forEach((opt, idx) => {
+                    html += `<option value="${idx}">${opt}</option>`;
+                });
+                html += `</select></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderAlfabeto() {
+            const grid = document.getElementById('alfabeto-grid');
+            let html = '';
+            const colors = ['bg-[#009739]', 'bg-[#F5A623]', 'bg-[#002776]'];
+            alfabeto.forEach((l, i) => {
+                const color = colors[i % 3];
+                html += `<div class="${color} text-white rounded p-2 flex flex-col items-center justify-center shadow">
+                    <span class="text-xl font-black">${l[0]}</span>
+                    <span class="text-xs">${l[1]}</span>
+                </div>`;
+            });
+            grid.innerHTML = html;
+            initSoletra();
+        }
+
+        function renderAutoEval() {
+            const grid = document.getElementById('auto-eval-grid');
+            let html = '';
+            autoAvalTemas.forEach((tema, i) => {
+                html += `<div class="flex flex-col sm:flex-row sm:items-center justify-between border-b pb-2">
+                    <span class="text-sm">${tema}</span>
+                    <div class="flex gap-2 mt-2 sm:mt-0">
+                        ${[1,2,3,4,5].map(v => `<label class="cursor-pointer text-xl grayscale hover:grayscale-0 transition"><input type="radio" name="eval-${i}" value="${v}" class="hidden eval-radio" onchange="updateEmojiColor(this); saveData()"><span>${['😟','😐','🙂','😄','🤩'][v-1]}</span></label>`).join('')}
+                    </div>
+                </div>`;
+            });
+            grid.innerHTML = html;
+        }
+
+        function updateEmojiColor(radio) {
+            const labels = radio.closest('div').querySelectorAll('label');
+            labels.forEach(l => l.classList.add('grayscale'));
+            radio.parentElement.classList.remove('grayscale');
+        }
+
+        function buildMenu() {
+            const links = document.getElementById('nav-links');
+            const sections = document.querySelectorAll('section');
+            let html = '';
+            sections.forEach((sec, i) => {
+                const title = sec.querySelector('h2') ? sec.querySelector('h2').innerText.substring(0, 25) + '...' : 'Sección ' + i;
+                html += `<a href="#${sec.id}" class="menu-link" onclick="toggleMenu()">${i}. ${title}</a>`;
+            });
+            links.innerHTML = html;
+        }
+
+        // INTERACTIVITY & VALIDATION
+        function scrollToNext(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMenu() {
+            document.getElementById('mobile-menu').classList.toggle('open');
+            document.getElementById('menuOverlay').classList.toggle('open');
+        }
+
+        function updateProgress() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        }
+
+        function checkAnswers(triggerId, prefix) {
+            const inputs = document.querySelectorAll(`[id^="${prefix}-"]`);
+            let correct = 0;
+            inputs.forEach(input => {
+                const ans = input.getAttribute('data-ans');
+                if(!ans) return;
+                const val = input.value.trim().toLowerCase();
+                if(ans.split('|').includes(val)) {
+                    input.classList.add('correct'); input.classList.remove('incorrect'); correct++;
+                } else {
+                    input.classList.add('incorrect'); input.classList.remove('correct');
+                }
+            });
+            return correct;
+        }
+
+        function checkAnswersFuzzy(idPrefix) {
+            const inputs = document.querySelectorAll(`[id^="${idPrefix}-"]`);
+            inputs.forEach(input => {
+                const ans = input.getAttribute('data-ans').split('|');
+                const val = input.value.trim().toLowerCase().replace(/[.,!?]/g, '');
+                if(ans.some(a => val.includes(a))) {
+                    input.classList.add('correct'); input.classList.remove('incorrect');
+                } else {
+                    input.classList.add('incorrect'); input.classList.remove('correct');
+                }
+            });
+        }
+
+        function checkSelects(idPrefix, answers) {
+            answers.forEach((ans, i) => {
+                const sel = document.getElementById(`${idPrefix}-${i+1}`);
+                if(sel.value === ans) {
+                    sel.classList.add('correct'); sel.classList.remove('incorrect');
+                } else {
+                    sel.classList.add('incorrect'); sel.classList.remove('correct');
+                }
+            });
+        }
+
+        function checkSelectsClass(className) {
+            const selects = document.querySelectorAll('.' + className);
+            selects.forEach(sel => {
+                if(sel.value === sel.getAttribute('data-ans')) {
+                    sel.classList.add('correct'); sel.classList.remove('incorrect');
+                } else {
+                    sel.classList.add('incorrect'); sel.classList.remove('correct');
+                }
+            });
+        }
+
+        function checkRadios(namePrefix) {
+            const radios = document.querySelectorAll(`input[name^="${namePrefix}"]:checked`);
+            radios.forEach(r => {
+                const container = r.closest('.quiz-container');
+                if(r.getAttribute('data-ans') === 'true') {
+                    container.style.borderLeft = "4px solid #009739";
+                    container.style.paddingLeft = "10px";
+                } else {
+                    container.style.borderLeft = "4px solid red";
+                    container.style.paddingLeft = "10px";
+                }
+            });
+        }
+
+        // BINGO
+        const bingoNums = [5, 12, 24, 31, 50, 66, 73, 80, 97, 100, 42, 16, 8, 99];
+        function sortearBingo() {
+            const res = document.getElementById('bingo-result');
+            const txt = document.getElementById('bingo-text');
+            let count = 0;
+            const interval = setInterval(() => {
+                res.innerText = Math.floor(Math.random() * 101);
+                count++;
+                if(count > 10) {
+                    clearInterval(interval);
+                    const finalNum = bingoNums[Math.floor(Math.random() * bingoNums.length)];
+                    res.innerText = finalNum;
+                    const numObj = numerais.find(x => x.n === finalNum);
+                    txt.innerText = numObj ? (numObj.t || numObj.blank).toUpperCase() : '';
+                }
+            }, 50);
+        }
+
+        // SOLETRA
+        const palavrasSoletra = ['BRASIL', 'SAMBA', 'CAFE', 'PRAIA'];
+        let soletraAtual = 0;
+        let soletraLetras = [];
+        
+        function initSoletra() {
+            document.getElementById('soletra-palavra').innerText = palavrasSoletra[soletraAtual];
+            soletraLetras = [];
+            document.getElementById('soletra-resultado').innerHTML = '';
+            
+            const botoesContainer = document.getElementById('soletra-botoes');
+            let html = '';
+            const letrasEmbaralhadas = [...alfabeto].sort(() => 0.5 - Math.random()).slice(0, 10);
+            
+            // Garantir que as letras da palavra estão nos botões
+            const letrasPalavra = palavrasSoletra[soletraAtual].split('');
+            letrasPalavra.forEach(l => {
+                if(!letrasEmbaralhadas.find(x => x[0] === l)) {
+                    letrasEmbaralhadas.push(alfabeto.find(x => x[0] === l));
+                }
+            });
+            
+            letrasEmbaralhadas.sort(() => 0.5 - Math.random()).forEach(l => {
+                html += `<button onclick="addLetraSoletra('${l[0]}', '${l[1]}')" class="btn bg-white text-[#002776] border border-[#002776] m-1 text-sm py-1 px-3 hover:bg-[#002776] hover:text-white">${l[1]}</button>`;
+            });
+            botoesContainer.innerHTML = html;
+        }
+
+        function addLetraSoletra(L, som) {
+            soletraLetras.push(L);
+            const res = document.getElementById('soletra-resultado');
+            res.innerHTML += `<span class="bg-[#F5A623] text-[#3E2723] px-2 py-1 rounded font-bold">${som}</span>`;
+        }
+
+        function checkSoletra() {
+            const montado = soletraLetras.join('');
+            if(montado === palavrasSoletra[soletraAtual]) {
+                alert('✅ Parabéns! Certo!');
+            } else {
+                alert('❌ Errado! Tente de novo.');
+                resetSoletra();
+            }
+        }
+
+        function resetSoletra() {
+            soletraLetras = [];
+            document.getElementById('soletra-resultado').innerHTML = '';
+        }
+
+        function nextSoletra() {
+            soletraAtual = (soletraAtual + 1) % palavrasSoletra.length;
+            initSoletra();
+        }
+
+        // STATE MANAGEMENT (LocalStorage)
+        function saveData() {
+            const data = {};
+            document.querySelectorAll('input:not([type="radio"]), textarea, select').forEach(el => {
+                if(el.id) data[el.id] = el.value;
+            });
+            document.querySelectorAll('input[type="radio"]:checked').forEach(el => {
+                if(el.name) data[el.name] = el.value;
+            });
+            localStorage.setItem('ptbr-aula2', JSON.stringify(data));
+        }
+
+        function loadData() {
+            try {
+                const data = JSON.parse(localStorage.getItem('ptbr-aula2'));
+                if(!data) return;
+                Object.keys(data).forEach(key => {
+                    const el = document.getElementById(key);
+                    if(el) { el.value = data[key]; }
+                    else {
+                        const radio = document.querySelector(`input[name="${key}"][value="${data[key]}"]`);
+                        if(radio) { radio.checked = true; updateEmojiColor(radio); }
+                    }
+                });
+            } catch(e) { console.error("Error loading data", e); }
+        }
+
+        function limpiarDatos() {
+            if(confirm("¿Estás seguro que querés borrar todas tus respuestas?")) {
+                localStorage.removeItem('ptbr-aula2');
+                location.reload();
+            }
+        }
+
+        function syncData() {
+            saveData();
+            document.getElementById('print-nome').innerText = document.getElementById('aluno-nome').value;
+            document.getElementById('print-email').innerText = document.getElementById('aluno-email').value;
+            document.getElementById('print-data').innerText = document.getElementById('aluno-data').value;
+        }
+
+        // PRINT PDF
+        function preparaPrint() {
+            syncData();
+            
+            // Transformar textareas em divs no print para não cortar texto longo
+            document.querySelectorAll('textarea').forEach(ta => {
+                ta.style.height = ta.scrollHeight + 'px';
+            });
+            
+            window.print();
+        }
+    </script>
+</body>
+</html>
